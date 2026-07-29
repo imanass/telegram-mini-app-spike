@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Telegram Mini App — Connected</title>
+</head>
+<body>
+  <h1 id="status">Connecting...</h1>
+  <p>Raw initData (for verification):</p>
+  <pre id="raw" style="white-space:pre-wrap;word-break:break-word">loading...</pre>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      try {
+        if (typeof Telegram === 'undefined' || !Telegram.WebApp) {
+          document.getElementById('status').innerText = 'Telegram WebApp SDK not found';
+          document.getElementById('raw').innerText = 'No Telegram.WebApp';
+          return;
+        }
+        Telegram.WebApp.ready();
+        Telegram.WebApp.expand();
+        document.getElementById('status').innerText = 'Mini App Connected';
+        const initData = Telegram.WebApp.initData || '';
+        document.getElementById('raw').innerText = initData || '(initData empty)';
+      } catch (err) {
+        document.getElementById('status').innerText = 'Error';
+        document.getElementById('raw').innerText = String(err);
+      }
+    });
+  </script>
+</body>
+</html>
